@@ -1,6 +1,6 @@
 # rebuild-review
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/MehdiMamas/rebuild-review/badge)](https://scorecard.dev/viewer/?uri=github.com/MehdiMamas/rebuild-review)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/MehdiMamas/rebuild-review/badge)](https://scorecard.dev/viewer/?uri=github.com/MehdiMamas/rebuild-review) [![codecov](https://codecov.io/gh/MehdiMamas/rebuild-review/graph/badge.svg)](https://codecov.io/gh/MehdiMamas/rebuild-review) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17252/badge)](https://www.bestpractices.dev/projects/17252)
 
 Rebuild your project from what it does and how it looks, then see if the rebuild beats the original.
 
