@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 # A new push to a PR cancels its older run; main runs always finish.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -18,6 +21,9 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -33,30 +39,17 @@ jobs:
       - name: Script tests
         run: |
           (cd adapters/web && pnpm install --frozen-lockfile)
-          node --test scripts/visual-diff.test.mjs
-          node --test scripts/check-features.test.mjs
-          node --test scripts/parity-results.test.mjs
-          node --test scripts/room.test.mjs
-          node --test scripts/sandbox-deps.test.mjs
-          node --test scripts/free-port.test.mjs
-          node --test scripts/score.test.mjs
-          node --test scripts/confidence.test.mjs
-          node --test scripts/report.test.mjs
-          node --test scripts/size.test.mjs
-          node --test scripts/agent-cost.test.mjs
-          node --test scripts/tag-version.test.mjs
-          node --test scripts/base.test.mjs
-          node --test scripts/foundations.test.mjs
-          node --test scripts/workflow-parse.test.mjs
-          node --test scripts/areas.test.mjs
-          node --test scripts/long-run.test.mjs
-          node --test scripts/events.test.mjs
-          node --test scripts/watch.test.mjs
-          node --test scripts/rerun.test.mjs
-          node --test benchmark/calibrate.test.mjs
-          node --test adapters/web/test/crawl.test.mjs adapters/web/test/widths.test.mjs
-          node --test adapters/web/test/libs.test.mjs adapters/web/test/browser.test.mjs
-          node --test adapters/ios/test/sim.test.mjs
+          # Coverage (lcov) on Linux only; one run, files one at a time like before.
+          COV=""
+          if [ "$RUNNER_OS" = Linux ]; then COV="--experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info"; fi
+          node --test --test-concurrency=1 $COV scripts/visual-diff.test.mjs scripts/check-features.test.mjs scripts/parity-results.test.mjs scripts/room.test.mjs scripts/sandbox-deps.test.mjs scripts/free-port.test.mjs scripts/score.test.mjs scripts/confidence.test.mjs scripts/report.test.mjs scripts/size.test.mjs scripts/agent-cost.test.mjs scripts/tag-version.test.mjs scripts/base.test.mjs scripts/foundations.test.mjs scripts/workflow-parse.test.mjs scripts/areas.test.mjs scripts/long-run.test.mjs scripts/events.test.mjs scripts/watch.test.mjs scripts/rerun.test.mjs benchmark/calibrate.test.mjs adapters/web/test/crawl.test.mjs adapters/web/test/widths.test.mjs adapters/web/test/libs.test.mjs adapters/web/test/browser.test.mjs adapters/ios/test/sim.test.mjs
+      - name: Upload coverage
+        if: runner.os == 'Linux'
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
+          fail_ci_if_error: false
+          files: lcov.info
 
   web-adapter:
     if: github.event_name != 'workflow_dispatch'
