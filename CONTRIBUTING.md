@@ -30,6 +30,7 @@ Never run `node --test scripts/*.test.mjs`. It includes `scripts/room.live.test.
 - A target project is never changed. Every run writes to its own output folder.
 - `workflows/rebuild-review.js` is one script of template literals, so a stray backtick in a prompt breaks every run. `scripts/workflow-parse.test.mjs` compiles it; run it after any edit there.
 - Keep issues, PRs and commits free of local paths, secrets and the names of private apps you reviewed.
+- New functionality must come with automated tests in the test suite.
 
 ## Filing a bug
 
