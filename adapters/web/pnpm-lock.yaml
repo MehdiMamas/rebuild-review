@@ -170,8 +170,8 @@ importers:
         specifier: ^4.14.0
         version: 4.14.0
       pixelmatch:
-        specifier: ^6.0.0
-        version: 6.0.0
+        specifier: ^8.0.0
+        version: 8.0.0
       playwright:
         specifier: ^1.65.1
         version: 1.65.1
@@ -185,8 +185,8 @@ packages:
     resolution: {integrity: sha512-9WTZxEjsZ7b13TH8JPmbV2z8CHbl80/2hm3XPEG4JgNdQLK81IBRXmSxHfMAOkSqQeRxT/0dwNDz2GOm3zzpcQ==}
     engines: {node: '>=4'}
 
-  pixelmatch@6.0.0:
-    resolution: {integrity: sha512-FYpL4XiIWakTnIqLqvt3uN4L9B3TsuHIvhLILzTiJZMJUsGvmKNeL4H3b6I99LRyerK9W4IuOXw+N28AtRgK2g==}
+  pixelmatch@8.0.0:
+    resolution: {integrity: sha512-cIqOLfh5k52us715qf3B3+kTOxZv+WDv77HN7xokLScYQGYQHi4m/ynoDIPpvF2LvCyUJGyvzY64i0QCXtzu1g==}
     hasBin: true
 
   playwright-core@1.65.1:
@@ -207,7 +207,7 @@ snapshots:
 
   axe-core@4.14.0: {}
 
-  pixelmatch@6.0.0:
+  pixelmatch@8.0.0:
     dependencies:
       pngjs: 7.0.0
 
