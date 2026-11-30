@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       electron:
-        specifier: 45.2.0
-        version: 45.2.0
+        specifier: 45.5.0
+        version: 45.5.0
       playwright:
         specifier: 1.65.1
         version: 1.65.1
@@ -195,8 +195,8 @@ packages:
       supports-color:
         optional: true
 
-  electron@45.2.0:
-    resolution: {integrity: sha512-OLQ7ct4TEbXfIctVwId+3RlWGrHr/hVJdCJqwnFWmfsttWAyHdwUhSvJHr/k6j4K+3HxSWg6agFizEv8IHqEBw==}
+  electron@45.5.0:
+    resolution: {integrity: sha512-rBQ0Czu1Qrtrs6Fygq7Qtfcgkhpt79SylMkaFb1AhtXItdxh0Wq3ERQoPfBYECYf+FxptAiXKCZ7p+H/39CWIA==}
     engines: {node: '>= 22.12.0'}
     hasBin: true
 
@@ -265,7 +265,7 @@ snapshots:
     dependencies:
       ms: 2.1.3
 
-  electron@45.2.0:
+  electron@45.5.0:
     dependencies:
       '@electron-internal/extract-zip': 1.0.8
       '@electron/get': 5.1.0
