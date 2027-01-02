@@ -45,7 +45,7 @@ jobs:
           node --test --test-concurrency=1 $COV scripts/visual-diff.test.mjs scripts/check-features.test.mjs scripts/parity-results.test.mjs scripts/room.test.mjs scripts/sandbox-deps.test.mjs scripts/free-port.test.mjs scripts/score.test.mjs scripts/confidence.test.mjs scripts/report.test.mjs scripts/size.test.mjs scripts/agent-cost.test.mjs scripts/tag-version.test.mjs scripts/base.test.mjs scripts/foundations.test.mjs scripts/workflow-parse.test.mjs scripts/areas.test.mjs scripts/long-run.test.mjs scripts/events.test.mjs scripts/watch.test.mjs scripts/rerun.test.mjs benchmark/calibrate.test.mjs adapters/web/test/crawl.test.mjs adapters/web/test/widths.test.mjs adapters/web/test/libs.test.mjs adapters/web/test/browser.test.mjs adapters/ios/test/sim.test.mjs
       - name: Upload coverage
         if: runner.os == 'Linux'
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true
           fail_ci_if_error: false
